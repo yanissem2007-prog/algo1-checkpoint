@@ -1,0 +1,38 @@
+ALGORITHM SentenceCounters
+VAR
+  ch : CHAR
+  length : INTEGER
+  words  : INTEGER
+  vowels : INTEGER
+  prevIsSpace : BOOLEAN
+BEGIN
+  length := 0
+  words  := 0
+  vowels := 0
+  prevIsSpace := TRUE
+
+  READ(ch)
+
+  WHILE ch <> '.' DO
+    length := length + 1
+
+    // count words on transitions from space to non-space
+    IF ch <> ' ' AND prevIsSpace = TRUE THEN
+      words := words + 1
+    END_IF
+
+    // count vowels (a, e, i, o, u)
+    IF ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u' OR
+       ch = 'A' OR ch = 'E' OR ch = 'I' OR ch = 'O' OR ch = 'U' THEN
+      vowels := vowels + 1
+    END_IF
+
+    prevIsSpace := (ch = ' ')
+    READ(ch)
+  END_WHILE
+
+  WRITE("Length = ", length)
+  WRITE("Words = ", words)
+  WRITE("Vowels = ", vowels)
+END
+
